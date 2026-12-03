@@ -830,6 +830,108 @@
       #tracking-form input { min-height: 50px; font-size: 14px; }
       .tracking-box button[type="submit"] { min-height: 50px; font-size: 14px; }
     }
+
+
+    /* TrustNova shipment history: DHL-reference inspired vertical update list */
+    .history-section h4 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      color: #202124;
+      font-size: clamp(20px, 2.5vw, 27px);
+      padding: 17px 18px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .history-section h4::after {
+      content: "⌃";
+      color: var(--red);
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 400;
+    }
+    .history-intro { display: none; }
+    .journey-timeline {
+      margin: 0;
+      padding: 12px 16px 8px 74px;
+      position: relative;
+    }
+    .journey-timeline::before {
+      left: 31px;
+      top: 24px;
+      bottom: 22px;
+      width: 2px;
+      background: #aeb0b3;
+      border-radius: 0;
+    }
+    .journey-event {
+      padding: 18px 4px 20px 0;
+      border-bottom: 1px solid #c9c9c9;
+      min-height: 145px;
+    }
+    .journey-event:last-child { border-bottom: 0; }
+    .journey-event::before {
+      left: -50px;
+      top: 72px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--red);
+      background: #fff;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 0 3px #fff;
+    }
+    .journey-event-top {
+      display: block;
+      margin: 0 0 12px;
+    }
+    .journey-event-date {
+      display: block;
+      color: #222;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+    .journey-event-date strong {
+      display: block;
+      color: #171717;
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .journey-event-time {
+      display: block;
+      color: #222;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .journey-event-status {
+      display: block;
+      color: #171717;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.45;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .journey-event-activity { display: none; }
+    .journey-event-location {
+      color: #333;
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .history-empty { margin: 18px; }
+    @media (max-width: 600px) {
+      .history-section h4 { padding: 14px 13px; font-size: 19px; }
+      .journey-timeline { padding: 8px 10px 5px 54px; }
+      .journey-timeline::before { left: 23px; top: 20px; bottom: 18px; }
+      .journey-event { min-height: 126px; padding: 16px 2px 18px 0; }
+      .journey-event::before { left: -39px; top: 66px; width: 15px; height: 15px; }
+      .journey-event-date { font-size: 14px; }
+      .journey-event-date strong { font-size: 18px; }
+      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 14px; }
+    }
+
   </style>
 </head>
 
@@ -1056,7 +1158,7 @@
       return "Pending";
     }
 
-    // Shipment Journey timeline. Uses the existing shipment_history table and fields.
+    // Shipment updates displayed in a vertical courier-style history list.
     async function loadShipmentHistory(trackingNumber) {
       const { data, error } = await supabaseClient
         .from("shipment_history")
@@ -1068,7 +1170,7 @@
         console.error("Shipment history error:", error);
         return `
           <section class="history-section">
-            <h4>Shipment Journey</h4>
+            <h4>All Shipment Updates</h4>
             <p class="history-empty">Shipment journey updates are temporarily unavailable. Please try again later.</p>
           </section>`;
       }
@@ -1076,27 +1178,39 @@
       if (!data || data.length === 0) {
         return `
           <section class="history-section">
-            <h4>Shipment Journey</h4>
-            <p class="history-intro">Follow each recorded movement of your parcel here.</p>
+            <h4>All Shipment Updates</h4>
             <p class="history-empty">No shipment journey updates have been added yet.</p>
           </section>`;
       }
 
-      const events = data.map((item) => `
-        <article class="journey-event">
-          <div class="journey-event-top">
-            <span class="journey-event-date">${escapeHTML(displayDateTime(item.update_date))}</span>
-            <span class="journey-event-status">${escapeHTML(getJourneyStatus(item))}</span>
-          </div>
-          <div class="journey-event-activity">${escapeHTML(item.activity || "Shipment update")}</div>
-          <div class="journey-event-location">Location: ${escapeHTML(item.location || "Not provided")}</div>
-        </article>
-      `).join("");
+      const events = data.map((item) => {
+        const dateValue = item.update_date ? new Date(item.update_date) : null;
+        const validDate = dateValue && !Number.isNaN(dateValue.getTime());
+        const weekday = validDate
+          ? dateValue.toLocaleDateString(undefined, { weekday: "long" })
+          : "Date not provided";
+        const fullDate = validDate
+          ? dateValue.toLocaleDateString(undefined, { month: "long", day: "2-digit", year: "numeric" })
+          : escapeHTML(item.update_date || "Date not provided");
+        const localTime = validDate
+          ? dateValue.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }) + " Local time"
+          : "Time not provided";
+
+        return `
+          <article class="journey-event">
+            <div class="journey-event-top">
+              <span class="journey-event-date">${escapeHTML(weekday)}<strong>${escapeHTML(fullDate)}</strong></span>
+            </div>
+            <span class="journey-event-time">${escapeHTML(localTime)}</span>
+            <div class="journey-event-status">${escapeHTML(getJourneyStatus(item))}</div>
+            <div class="journey-event-location">${escapeHTML(item.location || "Location not provided")}</div>
+          </article>
+        `;
+      }).join("");
 
       return `
         <section class="history-section">
-          <h4>Shipment Journey</h4>
-          <p class="history-intro">Latest recorded movement appears first.</p>
+          <h4>All Shipment Updates</h4>
           <div class="journey-timeline">${events}</div>
         </section>`;
     }
