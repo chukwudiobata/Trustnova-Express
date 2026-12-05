@@ -1034,6 +1034,143 @@
       .journey-event-time, .journey-event-status, .journey-event-location { font-size: 14px !important; }
       .history-section h4 { padding: 14px 0 18px !important; font-size: 23px !important; }
     }
+  
+    /* Timeline alignment tuned to the supplied DHL reference screenshot. */
+    .journey-timeline {
+      margin: 0 48px 16px !important;
+      padding: 12px 0 42px 98px !important;
+      position: relative !important;
+      overflow: visible !important;
+      background: #fff !important;
+    }
+    .journey-timeline::before {
+      left: 45px !important;
+      top: 18px !important;
+      bottom: 50px !important;
+      width: 2px !important;
+      background: #a5a5a5 !important;
+      border-radius: 0 !important;
+    }
+    .journey-timeline::after {
+      left: 46px !important;
+      bottom: 35px !important;
+      border-left: 7px solid transparent !important;
+      border-right: 7px solid transparent !important;
+      border-top: 10px solid #a5a5a5 !important;
+    }
+    .journey-plane {
+      left: 46px !important;
+      bottom: 2px !important;
+      transform: translateX(-50%) rotate(90deg) !important;
+      font-size: 20px !important;
+    }
+    .journey-event {
+      position: relative !important;
+      padding: 18px 0 26px !important;
+      border-bottom: 1px solid #c8c8c8 !important;
+    }
+    .journey-event:last-child { border-bottom: 0 !important; }
+
+    /* Hollow, grey triangle markers matching DHL's event markers. */
+    .journey-event::before {
+      content: "" !important;
+      position: absolute !important;
+      left: -67px !important;
+      top: 112px !important;
+      width: 28px !important;
+      height: 27px !important;
+      background: #999 !important;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%) !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      box-shadow: none !important;
+      z-index: 2 !important;
+    }
+    .journey-event::after {
+      content: "" !important;
+      position: absolute !important;
+      left: -63px !important;
+      top: 118px !important;
+      width: 20px !important;
+      height: 19px !important;
+      background: #fff !important;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%) !important;
+      border-radius: 0 !important;
+      z-index: 3 !important;
+    }
+
+    /* DHL's newest event uses a filled location pin instead of a triangle. */
+    .journey-event.is-latest::before {
+      left: -67px !important;
+      top: 108px !important;
+      width: 28px !important;
+      height: 34px !important;
+      background: #999 !important;
+      border: 0 !important;
+      border-radius: 50% 50% 50% 0 !important;
+      clip-path: none !important;
+      transform: rotate(-45deg) !important;
+    }
+    .journey-event.is-latest::after {
+      left: -59px !important;
+      top: 116px !important;
+      width: 12px !important;
+      height: 12px !important;
+      background: #fff !important;
+      border-radius: 50% !important;
+      clip-path: none !important;
+      transform: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .journey-timeline {
+        margin: 0 18px 12px 48px !important;
+        padding: 8px 0 38px 90px !important;
+      }
+      .journey-timeline::before {
+        left: 22px !important;
+        top: 18px !important;
+        bottom: 46px !important;
+      }
+      .journey-timeline::after {
+        left: 23px !important;
+        bottom: 31px !important;
+      }
+      .journey-plane {
+        left: 23px !important;
+        bottom: 1px !important;
+        font-size: 19px !important;
+      }
+      .journey-event {
+        padding: 16px 0 22px !important;
+      }
+      .journey-event::before {
+        left: -82px !important;
+        top: 108px !important;
+        width: 28px !important;
+        height: 27px !important;
+      }
+      .journey-event::after {
+        left: -78px !important;
+        top: 114px !important;
+        width: 20px !important;
+        height: 19px !important;
+      }
+      .journey-event.is-latest::before {
+        left: -82px !important;
+        top: 104px !important;
+        width: 28px !important;
+        height: 34px !important;
+      }
+      .journey-event.is-latest::after {
+        left: -74px !important;
+        top: 112px !important;
+        width: 12px !important;
+        height: 12px !important;
+      }
+    }
+
   </style>
 </head>
 
