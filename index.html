@@ -860,7 +860,7 @@
     .journey-timeline {
       position: relative;
       margin: 0 !important;
-      padding: 12px 12px 8px 86px !important;
+      padding: 12px 12px 38px 86px !important;
       background: #fff !important;
     }
 
@@ -869,18 +869,18 @@
       position: absolute;
       left: 32px !important;
       top: 20px !important;
-      bottom: 22px !important;
+      bottom: 48px !important;
       width: 2px !important;
       background: #a5a5a5 !important;
       border-radius: 0;
     }
 
-    /* Downward arrowhead at the end of the timeline to show shipment direction. */
+    /* DHL-style downward route arrow, ending with an airplane icon. */
     .journey-timeline::after {
       content: "";
       position: absolute;
       left: 33px;
-      bottom: 10px;
+      bottom: 34px;
       transform: translateX(-50%);
       width: 0;
       height: 0;
@@ -888,6 +888,17 @@
       border-right: 7px solid transparent;
       border-top: 9px solid #a5a5a5;
       z-index: 1;
+    }
+
+    .journey-plane {
+      position: absolute;
+      left: 33px;
+      bottom: 2px;
+      transform: translateX(-50%) rotate(90deg);
+      font-size: 21px;
+      line-height: 1;
+      z-index: 3;
+      white-space: nowrap;
     }
 
     .journey-event {
@@ -928,7 +939,7 @@
       z-index: 3;
     }
 
-    /* The newest update at the bottom is marked with a grey location pin. */
+    /* The newest update at the top is marked with a grey location pin, as in DHL tracking. */
     .journey-event.is-latest::before {
       left: -62px !important;
       top: 88px !important;
@@ -957,7 +968,7 @@
     .journey-event-date {
       display: block !important;
       color: #222 !important;
-      font-size: 18px !important;
+      font-size: 16px !important;
       font-weight: 400 !important;
       line-height: 1.45 !important;
     }
@@ -965,21 +976,21 @@
     .journey-event-date strong {
       display: block !important;
       color: #171717 !important;
-      font-size: 25px !important;
+      font-size: 22px !important;
       font-weight: 900 !important;
     }
 
     .journey-event-time {
       display: block !important;
       color: #222 !important;
-      font-size: 18px !important;
+      font-size: 16px !important;
       margin: 0 0 3px !important;
     }
 
     .journey-event-status {
       display: block !important;
       color: #171717 !important;
-      font-size: 18px !important;
+      font-size: 16px !important;
       font-weight: 900 !important;
       line-height: 1.45 !important;
       text-transform: uppercase !important;
@@ -989,7 +1000,7 @@
     .journey-event-activity { display: none !important; }
     .journey-event-location {
       color: #333 !important;
-      font-size: 18px !important;
+      font-size: 16px !important;
       line-height: 1.45 !important;
       margin: 0 !important;
     }
@@ -1009,17 +1020,18 @@
     }
 
     @media (max-width: 600px) {
-      .journey-timeline { padding: 8px 8px 5px 58px !important; }
-      .journey-timeline::before { left: 22px !important; top: 20px !important; bottom: 18px !important; }
-      .journey-timeline::after { left: 23px; bottom: 8px; }
+      .journey-timeline { padding: 8px 8px 34px 58px !important; }
+      .journey-timeline::before { left: 22px !important; top: 20px !important; bottom: 44px !important; }
+      .journey-timeline::after { left: 23px; bottom: 30px; }
+      .journey-plane { left: 23px; bottom: 1px; font-size: 19px; }
       .journey-event { padding: 16px 2px 22px 0 !important; }
       .journey-event::before { left: -44px !important; top: 82px !important; width: 16px !important; height: 15px !important; }
       .journey-event::after { left: -41px; top: 85px; width: 10px; height: 9px; }
       .journey-event.is-latest::before { left: -44px !important; top: 80px !important; width: 18px !important; height: 22px !important; }
       .journey-event.is-latest::after { left: -39px; top: 85px; width: 8px; height: 8px; }
-      .journey-event-date { font-size: 16px !important; }
-      .journey-event-date strong { font-size: 21px !important; }
-      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 16px !important; }
+      .journey-event-date { font-size: 14px !important; }
+      .journey-event-date strong { font-size: 19px !important; }
+      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 14px !important; }
       .history-section h4 { padding: 14px 0 18px !important; font-size: 23px !important; }
     }
   </style>
@@ -1248,13 +1260,13 @@
       return "Pending";
     }
 
-    // Shipment updates are shown oldest first, with the newest update last.
+    // DHL-style shipment history: newest update first, oldest update last.
     async function loadShipmentHistory(trackingNumber) {
       const { data, error } = await supabaseClient
         .from("shipment_history")
         .select("activity, location, update_date, details")
         .eq("tracking_number", trackingNumber)
-        .order("update_date", { ascending: true });
+        .order("update_date", { ascending: false });
 
       if (error) {
         console.error("Shipment history error:", error);
@@ -1285,7 +1297,7 @@
         const localTime = validDate
           ? dateValue.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }) + " Local time"
           : "Time not provided";
-        const latestClass = index === data.length - 1 ? " is-latest" : "";
+        const latestClass = index === 0 ? " is-latest" : "";
 
         return `
           <article class="journey-event${latestClass}">
@@ -1302,7 +1314,7 @@
       return `
         <section class="history-section">
           <h4>All Shipment Updates</h4>
-          <div class="journey-timeline">${events}</div>
+          <div class="journey-timeline">${events}<span class="journey-plane" aria-hidden="true">✈️</span></div>
         </section>`;
     }
 
