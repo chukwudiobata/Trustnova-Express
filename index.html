@@ -875,6 +875,21 @@
       border-radius: 0;
     }
 
+    /* Downward arrowhead at the end of the timeline to show shipment direction. */
+    .journey-timeline::after {
+      content: "";
+      position: absolute;
+      left: 33px;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid #a5a5a5;
+      z-index: 1;
+    }
+
     .journey-event {
       min-height: 0 !important;
       padding: 18px 8px 26px 0 !important;
@@ -996,6 +1011,7 @@
     @media (max-width: 600px) {
       .journey-timeline { padding: 8px 8px 5px 58px !important; }
       .journey-timeline::before { left: 22px !important; top: 20px !important; bottom: 18px !important; }
+      .journey-timeline::after { left: 23px; bottom: 8px; }
       .journey-event { padding: 16px 2px 22px 0 !important; }
       .journey-event::before { left: -44px !important; top: 82px !important; width: 16px !important; height: 15px !important; }
       .journey-event::after { left: -41px; top: 85px; width: 10px; height: 9px; }
