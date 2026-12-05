@@ -222,9 +222,8 @@
       line-height: 1.45;
     }
 
-    /* Updated tracking section background */
     .tracking-section {
-      background: #f4f6f8;
+      background: #fff;
       padding: 42px 0 50px;
     }
 
@@ -233,13 +232,14 @@
       margin: 0 0 10px;
       font-size: clamp(26px, 3vw, 36px);
       font-weight: 950;
+      color: #171717;
     }
 
     .section-subtitle {
       text-align: center;
       max-width: 700px;
       margin: 0 auto 25px;
-      color: var(--muted);
+      color: #555;
     }
 
     .tracking-box {
@@ -505,7 +505,6 @@
       white-space: pre-wrap;
     }
 
-    /* Professional courier-style shipment progress timeline */
     .status-progress {
       display: grid;
       grid-template-columns: repeat(8, minmax(105px, 1fr));
@@ -556,24 +555,13 @@
     }
 
     .status-step:first-child::after { display: none; }
-
-    .status-step.done::before {
-      background: #16834a;
-      border-color: #d4f1df;
-    }
-
+    .status-step.done::before { background: #16834a; border-color: #d4f1df; }
     .status-step.done::after { background: #16834a; }
-
-    .status-step.active::before {
-      background: #f58220;
-      border-color: #ffe0c2;
-    }
-
+    .status-step.active::before { background: #f58220; border-color: #ffe0c2; }
     .status-step.active { color: #c45c00; }
     .status-step.done { color: #16834a; }
     .status-step.pending { color: #777f89; }
 
-    /* Shipment Journey and Admin Note side-by-side layout */
     .journey-note-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.65fr) minmax(220px, .85fr);
@@ -622,6 +610,7 @@
       position: relative;
       margin: 13px 13px 16px;
       padding: 0 0 0 25px;
+      background: #fff;
     }
 
     .journey-timeline::before {
@@ -631,7 +620,7 @@
       top: 8px;
       bottom: 12px;
       width: 3px;
-      background: var(--red);
+      background: #a5a5a5;
       border-radius: 4px;
     }
 
@@ -651,7 +640,7 @@
       width: 12px;
       height: 12px;
       background: #fff;
-      border: 3px solid var(--red);
+      border: 3px solid #999;
       border-radius: 50%;
       z-index: 1;
     }
@@ -671,7 +660,7 @@
     }
 
     .journey-event-status {
-      color: var(--red);
+      color: #171717;
       font-size: 12px;
       font-weight: 900;
     }
@@ -685,14 +674,12 @@
 
     .journey-event-location {
       margin-top: 2px;
-      color: #667085;
+      color: #333;
       font-size: 12px;
       overflow-wrap: anywhere;
     }
 
-    .admin-note-panel .admin-note-content {
-      padding: 14px;
-    }
+    .admin-note-panel .admin-note-content { padding: 14px; }
 
     .admin-note-label {
       display: block;
@@ -727,26 +714,14 @@
         gap: 10px;
         padding: 14px 10px 4px;
       }
-
       .sender-receiver-block h5 { font-size: 12px; }
-
-      .sender-receiver-block .tracking-detail span {
-        font-size: 12px;
-        overflow-wrap: anywhere;
-      }
-
+      .sender-receiver-block .tracking-detail span { font-size: 12px; overflow-wrap: anywhere; }
       .shipment-grid { padding: 10px; gap: 7px; }
       .tracking-result-card { padding: 10px; }
-
-      .tracking-info-panel h4,
-      .history-section h4 { font-size: 16px; }
-
-      .tracking-detail strong,
-      .tracking-detail span { font-size: 12px; }
-
+      .tracking-info-panel h4, .history-section h4 { font-size: 16px; }
+      .tracking-detail strong, .tracking-detail span { font-size: 12px; }
       .status-progress { padding: 18px 8px 12px; }
       .status-step { font-size: 10px; min-width: 100px; }
-
       .journey-note-grid {
         grid-template-columns: minmax(0, 1.35fr) minmax(115px, .8fr);
         gap: 7px;
@@ -821,125 +796,17 @@
       .service-card p { font-size: 13px; margin: 5px; }
       .tracking-box { padding: 17px; }
       .tracking-result-card { padding: 13px; }
-
-      #tracking-form {
-        grid-template-columns: minmax(0,1fr) 105px;
-        gap: 7px;
-      }
-
+      #tracking-form { grid-template-columns: minmax(0,1fr) 105px; gap: 7px; }
       #tracking-form input { min-height: 50px; font-size: 14px; }
       .tracking-box button[type="submit"] { min-height: 50px; font-size: 14px; }
     }
 
-
-    /* TrustNova shipment history: DHL-reference inspired vertical update list */
-    .history-section h4 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      color: #202124;
-      font-size: clamp(20px, 2.5vw, 27px);
-      padding: 17px 18px;
-      border-bottom: 1px solid #e5e5e5;
-    }
-    .history-section h4::after {
-      content: "⌃";
-      color: var(--red);
-      font-size: 29px;
-      line-height: 1;
-      font-weight: 400;
-    }
-    .history-intro { display: none; }
-    .journey-timeline {
-      margin: 0;
-      padding: 12px 16px 8px 74px;
-      position: relative;
-    }
-    .journey-timeline::before {
-      left: 31px;
-      top: 24px;
-      bottom: 22px;
-      width: 2px;
-      background: #aeb0b3;
-      border-radius: 0;
-    }
-    .journey-event {
-      padding: 18px 4px 20px 0;
-      border-bottom: 1px solid #c9c9c9;
-      min-height: 145px;
-    }
-    .journey-event:last-child { border-bottom: 0; }
-    .journey-event::before {
-      left: -50px;
-      top: 72px;
-      width: 18px;
-      height: 18px;
-      border: 3px solid var(--red);
-      background: #fff;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      box-shadow: 0 0 0 3px #fff;
-    }
-    .journey-event-top {
-      display: block;
-      margin: 0 0 12px;
-    }
-    .journey-event-date {
-      display: block;
-      color: #222;
-      font-size: 16px;
-      line-height: 1.45;
-      font-weight: 400;
-    }
-    .journey-event-date strong {
-      display: block;
-      color: #171717;
-      font-size: 21px;
-      font-weight: 900;
-    }
-    .journey-event-time {
-      display: block;
-      color: #222;
-      font-size: 16px;
-      margin-bottom: 3px;
-    }
-    .journey-event-status {
-      display: block;
-      color: #171717;
-      font-size: 16px;
-      font-weight: 900;
-      line-height: 1.45;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .journey-event-activity { display: none; }
-    .journey-event-location {
-      color: #333;
-      font-size: 16px;
-      line-height: 1.45;
-      margin: 0;
-    }
-    .history-empty { margin: 18px; }
-    @media (max-width: 600px) {
-      .history-section h4 { padding: 14px 13px; font-size: 19px; }
-      .journey-timeline { padding: 8px 10px 5px 54px; }
-      .journey-timeline::before { left: 23px; top: 20px; bottom: 18px; }
-      .journey-event { min-height: 126px; padding: 16px 2px 18px 0; }
-      .journey-event::before { left: -39px; top: 66px; width: 15px; height: 15px; }
-      .journey-event-date { font-size: 14px; }
-      .journey-event-date strong { font-size: 18px; }
-      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 14px; }
-    }
-
-
-    /* Exact white shipment-history surface and yellow masthead from the reference */
+    /* DHL-reference style shipment history: clean white surface and vertical direction line */
     header { background: #ffd400 !important; }
-    .tracking-section { background: #c8102e !important; }
-    .tracking-section .section-heading,
-    .tracking-section .section-subtitle {
-      color: #fff !important;
-    }
+    .tracking-section { background: #fff !important; }
+    .tracking-section .section-heading { color: #171717 !important; }
+    .tracking-section .section-subtitle { color: #555 !important; }
+
     .tracking-box {
       max-width: 1000px;
       background: #fff !important;
@@ -948,6 +815,7 @@
       box-shadow: none !important;
       padding: 18px 0 !important;
     }
+
     #tracking-result.message { background: #fff !important; padding: 0 !important; }
     .tracking-result-card {
       background: #fff !important;
@@ -956,6 +824,7 @@
       box-shadow: none !important;
       padding: 0 !important;
     }
+
     .history-section {
       width: 100%;
       background: #fff !important;
@@ -964,65 +833,179 @@
       box-shadow: none !important;
       overflow: visible;
     }
+
     .history-section h4 {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
       background: #fff !important;
       color: #171717 !important;
+      border: 0 !important;
       border-bottom: 0 !important;
       padding: 18px 0 22px !important;
       font-size: clamp(23px, 4vw, 32px) !important;
       font-weight: 900 !important;
     }
-    .history-section h4::after { color: #a30d24 !important; }
+
+    .history-section h4::after {
+      content: "⌃";
+      color: #a30d24 !important;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .history-intro { display: none; }
+
     .journey-timeline {
+      position: relative;
       margin: 0 !important;
       padding: 12px 12px 8px 86px !important;
       background: #fff !important;
     }
+
     .journey-timeline::before {
+      content: "";
+      position: absolute;
       left: 32px !important;
       top: 20px !important;
       bottom: 22px !important;
       width: 2px !important;
       background: #a5a5a5 !important;
+      border-radius: 0;
     }
+
     .journey-event {
       min-height: 0 !important;
       padding: 18px 8px 26px 0 !important;
       border-bottom: 1px solid #c8c8c8 !important;
+      position: relative;
     }
+
     .journey-event:last-child { border-bottom: 0 !important; }
+
+    /* Earlier shipment updates use the outlined triangle marker from the reference. */
     .journey-event::before {
+      content: "";
+      position: absolute;
       left: -62px !important;
       top: 90px !important;
-      width: 17px !important;
+      width: 18px !important;
       height: 17px !important;
       border: 0 !important;
-      border-radius: 50% 50% 50% 0 !important;
+      border-radius: 0 !important;
       background: #999 !important;
-      transform: rotate(-45deg) !important;
-      box-shadow: 0 0 0 3px #fff !important;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      transform: none !important;
+      box-shadow: none !important;
+      z-index: 2;
     }
+
+    .journey-event::after {
+      content: "";
+      position: absolute;
+      left: -59px;
+      top: 94px;
+      width: 12px;
+      height: 11px;
+      background: #fff;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      z-index: 3;
+    }
+
+    /* The newest update at the bottom is marked with a grey location pin. */
+    .journey-event.is-latest::before {
+      left: -62px !important;
+      top: 88px !important;
+      width: 20px !important;
+      height: 24px !important;
+      background: #999 !important;
+      border: 0 !important;
+      border-radius: 50% 50% 50% 0 !important;
+      clip-path: none !important;
+      transform: rotate(-45deg) !important;
+      box-shadow: none !important;
+    }
+
+    .journey-event.is-latest::after {
+      left: -56px;
+      top: 94px;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      clip-path: none;
+      transform: none;
+    }
+
     .journey-event-top { display: block !important; margin: 0 0 12px !important; }
-    .journey-event-date { display: block !important; color: #222 !important; font-size: 18px !important; font-weight: 400 !important; line-height: 1.45 !important; }
-    .journey-event-date strong { display: block !important; color: #171717 !important; font-size: 25px !important; font-weight: 900 !important; }
-    .journey-event-time { display: block !important; color: #222 !important; font-size: 18px !important; margin: 0 0 3px !important; }
-    .journey-event-status { display: block !important; color: #171717 !important; font-size: 18px !important; font-weight: 900 !important; line-height: 1.45 !important; text-transform: uppercase !important; margin: 0 0 2px !important; }
+    .journey-event-date {
+      display: block !important;
+      color: #222 !important;
+      font-size: 18px !important;
+      font-weight: 400 !important;
+      line-height: 1.45 !important;
+    }
+
+    .journey-event-date strong {
+      display: block !important;
+      color: #171717 !important;
+      font-size: 25px !important;
+      font-weight: 900 !important;
+    }
+
+    .journey-event-time {
+      display: block !important;
+      color: #222 !important;
+      font-size: 18px !important;
+      margin: 0 0 3px !important;
+    }
+
+    .journey-event-status {
+      display: block !important;
+      color: #171717 !important;
+      font-size: 18px !important;
+      font-weight: 900 !important;
+      line-height: 1.45 !important;
+      text-transform: uppercase !important;
+      margin: 0 0 2px !important;
+    }
+
     .journey-event-activity { display: none !important; }
-    .journey-event-location { color: #333 !important; font-size: 18px !important; line-height: 1.45 !important; }
+    .journey-event-location {
+      color: #333 !important;
+      font-size: 18px !important;
+      line-height: 1.45 !important;
+      margin: 0 !important;
+    }
+
     .journey-note-grid { display: block !important; margin-top: 0 !important; }
-    .admin-note-panel { margin-top: 18px; border: 1px solid #ddd !important; border-radius: 0 !important; box-shadow: none !important; }
-    .admin-note-panel h4 { background: #fff !important; color: #171717 !important; border-bottom: 1px solid #ddd !important; }
+    .admin-note-panel {
+      margin-top: 18px;
+      background: #fff !important;
+      border: 1px solid #ddd !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .admin-note-panel h4 {
+      background: #fff !important;
+      color: #171717 !important;
+      border-bottom: 1px solid #ddd !important;
+    }
+
     @media (max-width: 600px) {
       .journey-timeline { padding: 8px 8px 5px 58px !important; }
       .journey-timeline::before { left: 22px !important; top: 20px !important; bottom: 18px !important; }
       .journey-event { padding: 16px 2px 22px 0 !important; }
-      .journey-event::before { left: -44px !important; top: 82px !important; width: 15px !important; height: 15px !important; }
+      .journey-event::before { left: -44px !important; top: 82px !important; width: 16px !important; height: 15px !important; }
+      .journey-event::after { left: -41px; top: 85px; width: 10px; height: 9px; }
+      .journey-event.is-latest::before { left: -44px !important; top: 80px !important; width: 18px !important; height: 22px !important; }
+      .journey-event.is-latest::after { left: -39px; top: 85px; width: 8px; height: 8px; }
       .journey-event-date { font-size: 16px !important; }
       .journey-event-date strong { font-size: 21px !important; }
       .journey-event-time, .journey-event-status, .journey-event-location { font-size: 16px !important; }
       .history-section h4 { padding: 14px 0 18px !important; font-size: 23px !important; }
     }
-
   </style>
 </head>
 
@@ -1249,7 +1232,7 @@
       return "Pending";
     }
 
-    // Shipment updates displayed in a vertical courier-style history list.
+    // Shipment updates are shown oldest first, with the newest update last.
     async function loadShipmentHistory(trackingNumber) {
       const { data, error } = await supabaseClient
         .from("shipment_history")
@@ -1274,7 +1257,7 @@
           </section>`;
       }
 
-      const events = data.map((item) => {
+      const events = data.map((item, index) => {
         const dateValue = item.update_date ? new Date(item.update_date) : null;
         const validDate = dateValue && !Number.isNaN(dateValue.getTime());
         const weekday = validDate
@@ -1286,9 +1269,10 @@
         const localTime = validDate
           ? dateValue.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }) + " Local time"
           : "Time not provided";
+        const latestClass = index === data.length - 1 ? " is-latest" : "";
 
         return `
-          <article class="journey-event">
+          <article class="journey-event${latestClass}">
             <div class="journey-event-top">
               <span class="journey-event-date">${escapeHTML(weekday)}<strong>${escapeHTML(fullDate)}</strong></span>
             </div>
