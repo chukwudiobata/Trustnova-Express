@@ -935,7 +935,11 @@
 
     /* Exact white shipment-history surface and yellow masthead from the reference */
     header { background: #ffd400 !important; }
-    .tracking-section { background: #fff !important; }
+    .tracking-section { background: #c8102e !important; }
+    .tracking-section .section-heading,
+    .tracking-section .section-subtitle {
+      color: #fff !important;
+    }
     .tracking-box {
       max-width: 1000px;
       background: #fff !important;
@@ -1251,7 +1255,7 @@
         .from("shipment_history")
         .select("activity, location, update_date, details")
         .eq("tracking_number", trackingNumber)
-        .order("update_date", { ascending: false });
+        .order("update_date", { ascending: true });
 
       if (error) {
         console.error("Shipment history error:", error);
