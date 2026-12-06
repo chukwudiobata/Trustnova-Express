@@ -1105,6 +1105,60 @@
         top: 16px !important;
       }
     }
+
+
+    /* FINAL ALIGNMENT: clean green journey line with a dot at its end */
+    .journey-timeline {
+      padding-bottom: 28px !important;
+    }
+    .journey-timeline::before {
+      left: 45px !important;
+      bottom: 18px !important;
+    }
+    .journey-timeline::after {
+      content: "" !important;
+      display: block !important;
+      position: absolute !important;
+      left: 40px !important;
+      bottom: 13px !important;
+      width: 12px !important;
+      height: 12px !important;
+      background: #16834a !important;
+      border: 0 !important;
+      border-radius: 50% !important;
+      transform: none !important;
+    }
+    .journey-event {
+      border-bottom: 0 !important;
+      padding-bottom: 24px !important;
+    }
+    .journey-event::before,
+    .journey-event::after {
+      left: -53px !important;
+    }
+    .journey-event.is-latest::before,
+    .journey-event.is-latest::after {
+      left: -53px !important;
+    }
+    @media (max-width: 600px) {
+      .journey-timeline {
+        padding-bottom: 26px !important;
+      }
+      .journey-timeline::before {
+        left: 22px !important;
+        bottom: 16px !important;
+      }
+      .journey-timeline::after {
+        left: 17px !important;
+        bottom: 11px !important;
+      }
+      .journey-event::before,
+      .journey-event::after,
+      .journey-event.is-latest::before,
+      .journey-event.is-latest::after {
+        left: -68px !important;
+      }
+    }
   </style>
 </head>
 
