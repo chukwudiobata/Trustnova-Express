@@ -25,7 +25,6 @@
   }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <style>
     :root {
       --red: #c8102e;
@@ -35,12 +34,9 @@
       --ink: #17202b;
       --muted: #667085;
       --line: #e3e5e8;
-      --soft: #f5f5f5;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
@@ -48,19 +44,15 @@
       background: #fff;
       line-height: 1.55;
     }
-
     button, input { font: inherit; }
     button, a { cursor: pointer; }
-
     .top-strip { height: 7px; background: var(--yellow); }
-
     header {
-      background: #ffd400;
+      background: var(--yellow);
       color: var(--red);
       padding: 18px 4%;
       border-bottom: 1px solid #ddd;
     }
-
     .header-inner {
       max-width: 1200px;
       margin: auto;
@@ -68,17 +60,13 @@
       align-items: center;
       gap: 18px;
     }
-
     .logo {
       width: 104px;
       height: 96px;
       object-fit: contain;
       flex: 0 0 auto;
-      background: transparent;
     }
-
     .brand { min-width: 0; }
-
     .brand h1 {
       margin: 0;
       color: var(--red);
@@ -88,21 +76,18 @@
       letter-spacing: -.8px;
       text-shadow: 1px 2px 1px #00000018;
     }
-
     .brand p {
       margin: 6px 0 0;
       color: var(--red);
       font-size: clamp(13px, 2vw, 19px);
       font-weight: 800;
     }
-
     .partner-line {
       color: #555;
       font-size: 12px;
       font-weight: 700;
       margin-top: 4px;
     }
-
     nav {
       display: flex;
       align-items: stretch;
@@ -116,7 +101,6 @@
       z-index: 5;
       white-space: nowrap;
     }
-
     nav a {
       display: inline-flex;
       align-items: center;
@@ -129,17 +113,14 @@
       border-left: 3px solid #fff;
       min-height: 68px;
     }
-
     nav a:last-of-type { border-right: 3px solid #fff; }
     nav a:hover, nav a:focus { background: #f0c500; }
-
     #google_translate_element {
       display: flex;
       align-items: center;
       padding: 5px 10px;
       min-height: 45px;
     }
-
     .hero-banner {
       width: 100%;
       height: clamp(300px, 62vw, 570px);
@@ -147,7 +128,6 @@
       overflow: hidden;
       background: #e8edf0;
     }
-
     .hero-banner img {
       display: block;
       width: 100%;
@@ -155,7 +135,6 @@
       object-fit: cover;
       object-position: center 55%;
     }
-
     .intro { padding: 28px 5% 12px; text-align: center; }
     .intro h2 {
       margin: 0 0 8px;
@@ -163,38 +142,32 @@
       font-weight: 900;
       color: #222;
     }
-
     .intro h3 {
       margin: 24px 0 7px;
       color: var(--red);
       font-size: 21px;
       font-weight: 900;
     }
-
     .intro p {
       max-width: 760px;
       margin: auto;
       color: #555;
       font-size: 16px;
     }
-
     .container { width: min(1160px, 92%); margin: auto; }
     section { scroll-margin-top: 12px; }
     .services-section { padding: 20px 0 45px; }
-
     .service-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-
     .service-card {
       background: #f4f4f4;
       border: 1px solid #d5d5d5;
       padding: 9px;
       min-width: 0;
     }
-
     .service-card img {
       width: 100%;
       height: 190px;
@@ -202,7 +175,6 @@
       display: block;
       border-bottom: 4px solid var(--red);
     }
-
     .service-card h3 {
       margin: 0;
       padding: 12px 8px 8px;
@@ -212,21 +184,14 @@
       color: #333;
       text-transform: uppercase;
     }
-
     .service-card h3 span { color: var(--red); font-weight: 900; }
-
     .service-card p {
       margin: 8px 8px 13px;
       color: #444;
       font-size: 16px;
       line-height: 1.45;
     }
-
-    .tracking-section {
-      background: #fff;
-      padding: 42px 0 50px;
-    }
-
+    .tracking-section { background: #fff; padding: 42px 0 50px; }
     .section-heading {
       text-align: center;
       margin: 0 0 10px;
@@ -234,37 +199,28 @@
       font-weight: 950;
       color: #171717;
     }
-
     .section-subtitle {
       text-align: center;
       max-width: 700px;
       margin: 0 auto 25px;
       color: #555;
     }
-
     .tracking-box {
       max-width: 1000px;
       margin: 25px auto 0;
       background: #fff;
-      border: 1px solid #e0e5eb;
-      box-shadow: 0 8px 28px rgba(20, 35, 50, .08);
-      padding: 27px;
-      border-radius: 12px;
+      border: 0;
+      box-shadow: none;
+      padding: 18px 0;
+      border-radius: 0;
     }
-
-    .tracking-box > p:first-child {
-      margin-top: 0;
-      text-align: center;
-      color: #596273;
-    }
-
+    .tracking-box > p:first-child { margin-top: 0; text-align: center; color: #596273; }
     .tracking-box label {
       display: block;
       margin: 12px 0 5px;
       font-weight: 800;
       font-size: 14px;
     }
-
     input {
       display: block;
       width: 100%;
@@ -274,12 +230,7 @@
       background: #fff;
       color: var(--ink);
     }
-
-    input:focus {
-      outline: 3px solid #16834a20;
-      border-color: var(--green);
-    }
-
+    input:focus { outline: 3px solid #16834a20; border-color: var(--green); }
     .button {
       display: inline-block;
       border: 0;
@@ -289,77 +240,49 @@
       text-decoration: none;
       text-align: center;
     }
-
     .button-red { background: var(--red); color: #fff; }
     .button-red:hover { background: var(--red-dark); }
-
     #tracking-form {
       display: grid;
       grid-template-columns: minmax(0,1fr) 190px;
       gap: 10px;
       align-items: end;
     }
-
     #tracking-form label { grid-column: 1/-1; }
-
     #tracking-form input {
       min-height: 56px;
       border: 2px solid #d0d0d0;
       border-radius: 6px;
       font-size: 17px;
     }
-
-    .tracking-box button[type="submit"] {
-      width: 100%;
-      margin-top: 0;
-      min-height: 56px;
-      font-size: 17px;
-    }
-
+    .tracking-box button[type="submit"] { width: 100%; margin-top: 0; min-height: 56px; font-size: 17px; }
     .tracking-box button:disabled { opacity: .65; cursor: wait; }
-
     .message {
       margin-top: 15px;
       padding: 13px;
       border-radius: 9px;
       overflow-wrap: anywhere;
     }
-
     .message:empty { display: none; }
     .success { background: #e8f8ee; color: #145c35; }
     .error { background: #fff0f0; color: #9a0013; }
     .info { background: #f0f3f8; color: #252525; }
-
     .tracking-result-card {
       background: #fff;
-      border: 1px solid #e0e5eb;
-      border-radius: 12px;
-      padding: 18px;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
       color: #333;
-      box-shadow: 0 5px 18px rgba(20, 35, 50, .05);
+      box-shadow: none;
     }
-
     .tracking-result-card h3 {
       margin: 0 0 18px;
       padding: 12px 14px;
       font-size: 21px;
       color: #fff;
       background: var(--green);
-      border: 0;
       border-radius: 8px;
     }
-
-    .tracking-result-card h4 {
-      margin: 0;
-      padding: 11px 13px;
-      color: #fff;
-      background: var(--green);
-      border: 0;
-      border-radius: 7px 7px 0 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
     .tracking-info-panel {
       margin: 16px 0;
       padding: 0 0 14px;
@@ -370,26 +293,21 @@
       box-shadow: 0 3px 12px rgba(20, 35, 50, .04);
       color: #333;
     }
-
     .tracking-info-panel h4 {
       margin: 0;
       padding: 10px 13px;
       color: #fff;
       background: var(--green);
-      border: 0;
       font-size: 17px;
       font-weight: 800;
     }
-
     .sender-receiver-grid {
       display: grid;
       grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 20px;
       padding: 20px 18px 5px;
     }
-
     .sender-receiver-block { min-width: 0; }
-
     .sender-receiver-block h5 {
       margin: 0 0 8px;
       padding-bottom: 5px;
@@ -398,7 +316,6 @@
       font-size: 15px;
       font-weight: 800;
     }
-
     .sender-receiver-block .tracking-detail {
       margin: 0;
       padding: 3px 0;
@@ -407,9 +324,7 @@
       border-radius: 0;
       box-shadow: none;
     }
-
     .sender-receiver-block .tracking-detail strong { display: none; }
-
     .sender-receiver-block .tracking-detail span {
       display: block;
       color: #333;
@@ -417,14 +332,12 @@
       font-weight: 400;
       white-space: pre-wrap;
     }
-
     .shipment-grid {
       display: grid;
       grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 8px 18px;
       padding: 14px 18px 0;
     }
-
     .shipment-grid .tracking-detail {
       margin: 0;
       padding: 3px 0;
@@ -433,7 +346,6 @@
       border-radius: 0;
       box-shadow: none;
     }
-
     .tracking-detail strong {
       display: inline;
       margin: 0 8px 0 0;
@@ -441,28 +353,7 @@
       font-size: 14px;
       font-weight: 700;
     }
-
-    .tracking-detail span {
-      color: #333;
-      font-size: 15px;
-      font-weight: 400;
-      white-space: pre-wrap;
-    }
-
-    .shipment-section-title {
-      margin: 15px 0 8px;
-      color: #444;
-      font-size: 16px;
-    }
-
-    .shipment-content-row {
-      display: grid;
-      grid-template-columns: 70px 90px minmax(0,1fr);
-      gap: 10px;
-    }
-
-    .status-update-panel { border-top: 0; }
-
+    .tracking-detail span { color: #333; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
     .current-status-banner {
       margin: 14px 18px 10px;
       padding: 12px;
@@ -472,7 +363,6 @@
       border-radius: 7px;
       color: #333;
     }
-
     .current-status-banner small {
       display: block;
       color: #8a4b08;
@@ -480,125 +370,38 @@
       font-weight: 700;
       letter-spacing: .4px;
     }
-
     .current-status-banner strong { color: #b45309; font-size: 17px; }
-
-    .admin-note-box {
-      margin: 10px 18px 5px;
-      padding: 12px;
-      background: #f7faf8;
-      border: 1px solid #d8e8dd;
-      border-left: 4px solid var(--green);
-      border-radius: 7px;
-    }
-
-    .admin-note-box small {
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .admin-note-box p {
-      margin: 5px 0 0;
-      color: #333;
-      font-weight: 400;
-      white-space: pre-wrap;
-    }
-
-    .status-progress {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(105px, 1fr));
-      gap: 0;
-      padding: 24px 12px 18px;
-      overflow-x: auto;
-      background: #fff;
-      border-radius: 10px;
-    }
-
-    .status-step {
-      position: relative;
-      min-width: 105px;
-      padding: 54px 5px 8px;
-      background: transparent;
-      color: #667085;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      clip-path: none;
-      margin: 0;
-      line-height: 1.35;
-    }
-
-    .status-step::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 38px;
-      height: 38px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: #aeb4bc;
-      border: 3px solid #e6e9ed;
-      z-index: 2;
-    }
-
-    .status-step::after {
-      content: "";
-      position: absolute;
-      top: 18px;
-      left: -50%;
+    .journey-note-grid { display: block; margin-top: 0; }
+    .history-section {
       width: 100%;
-      height: 4px;
-      background: #d5d9df;
-      z-index: 1;
-    }
-
-    .status-step:first-child::after { display: none; }
-    .status-step.done::before { background: #16834a; border-color: #d4f1df; }
-    .status-step.done::after { background: #16834a; }
-    .status-step.active::before { background: #f58220; border-color: #ffe0c2; }
-    .status-step.active { color: #c45c00; }
-    .status-step.done { color: #16834a; }
-    .status-step.pending { color: #777f89; }
-
-    .journey-note-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(220px, .85fr);
-      gap: 14px;
-      align-items: stretch;
-      margin-top: 16px;
-    }
-
-    .history-section,
-    .admin-note-panel {
       min-width: 0;
       background: #fff;
-      border: 1px solid #e0e5eb;
-      border-radius: 9px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(20, 35, 50, .04);
-    }
-
-    .history-section h4,
-    .admin-note-panel h4 {
-      margin: 0;
-      padding: 11px 13px;
-      color: #fff;
-      background: var(--green);
       border: 0;
-      font-size: 17px;
-      font-weight: 800;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
     }
-
-    .history-intro {
-      margin: 11px 13px 4px;
-      color: #667085;
-      font-size: 12px;
+    .history-section h4 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0;
+      padding: 18px 0 22px;
+      background: #fff;
+      color: #171717;
+      font-size: clamp(23px, 4vw, 32px);
+      font-weight: 900;
     }
-
+    .history-section h4::after {
+      content: "⌃";
+      color: #a30d24;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 400;
+    }
+    .history-intro { display: none; }
     .history-empty {
-      margin: 12px;
+      margin: 12px 0;
       padding: 11px;
       background: #f4f6f8;
       color: #555;
@@ -606,81 +409,137 @@
       font-size: 13px;
     }
 
+    /* Shipment history: one shared alignment axis for the line and every checkpoint. */
     .journey-timeline {
+      --timeline-axis: 46px;
       position: relative;
-      margin: 13px 13px 16px;
-      padding: 0 0 0 25px;
+      margin: 0 48px 16px;
+      padding: 12px 0 28px 98px;
+      overflow: visible;
       background: #fff;
     }
-
     .journey-timeline::before {
       content: "";
       position: absolute;
-      left: 8px;
-      top: 8px;
-      bottom: 12px;
+      left: var(--timeline-axis);
+      top: 39px;
+      bottom: 34px;
       width: 3px;
-      background: #a5a5a5;
-      border-radius: 4px;
+      background: var(--green);
+      border-radius: 3px;
     }
-
+    /* The final dot sits on the same centre axis; the line stops at its centre. */
+    .journey-timeline::after {
+      content: "";
+      position: absolute;
+      left: calc(var(--timeline-axis) - 6px);
+      bottom: 28px;
+      width: 12px;
+      height: 12px;
+      background: var(--green);
+      border-radius: 50%;
+    }
     .journey-event {
       position: relative;
-      padding: 0 0 17px;
       min-width: 0;
+      padding: 18px 0 24px;
+      border-bottom: 1px solid #e2e5e8;
     }
-
-    .journey-event:last-child { padding-bottom: 0; }
-
+    .journey-event:last-child { border-bottom: 0; }
     .journey-event::before {
       content: "";
       position: absolute;
-      left: -23px;
-      top: 4px;
-      width: 12px;
-      height: 12px;
+      left: -62px;
+      top: 18px;
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
       background: #fff;
-      border: 3px solid #999;
+      border: 3px solid var(--green);
       border-radius: 50%;
-      z-index: 1;
+      z-index: 2;
     }
-
-    .journey-event-top {
+    .journey-event::after {
+      content: "✓";
+      position: absolute;
+      left: -62px;
+      top: 18px;
+      width: 18px;
+      height: 18px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 3px 8px;
-      margin-bottom: 3px;
-    }
-
-    .journey-event-date {
-      color: #667085;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .journey-event-status {
-      color: #171717;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      background: transparent;
       font-size: 12px;
       font-weight: 900;
+      line-height: 1;
+      z-index: 3;
     }
-
-    .journey-event-activity {
-      color: #263238;
-      font-size: 13px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
+    .journey-event.is-latest::before {
+      background: var(--green);
+      border-color: var(--green);
     }
-
-    .journey-event-location {
-      margin-top: 2px;
+    .journey-event.is-latest::after { color: #fff; }
+    .journey-event-top { display: block; margin: 0 0 7px; }
+    .journey-event-date {
+      display: block;
+      color: #222;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+    .journey-event-date strong {
+      display: block;
+      color: #171717;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .journey-event-time {
+      display: block;
       color: #333;
-      font-size: 12px;
+      font-size: 14px;
+      margin: 0 0 5px;
+      line-height: 1.4;
+    }
+    .journey-event-status {
+      display: block;
+      color: #171717;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-transform: uppercase;
+      margin: 0 0 3px;
       overflow-wrap: anywhere;
     }
-
+    .journey-event-activity { display: none; }
+    .journey-event-location {
+      color: #333;
+      font-size: 14px;
+      line-height: 1.45;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .admin-note-panel {
+      margin-top: 18px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 0;
+      box-shadow: none;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .admin-note-panel h4 {
+      margin: 0;
+      padding: 11px 13px;
+      background: #fff;
+      color: #171717;
+      border-bottom: 1px solid #ddd;
+      font-size: 17px;
+      font-weight: 800;
+    }
     .admin-note-panel .admin-note-content { padding: 14px; }
-
     .admin-note-label {
       display: block;
       color: var(--green);
@@ -689,7 +548,6 @@
       letter-spacing: .35px;
       margin-bottom: 7px;
     }
-
     .admin-note-panel p {
       margin: 0;
       color: #333;
@@ -698,52 +556,8 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-
-    @media (max-width: 760px) {
-      .header-inner { gap: 12px; }
-      .logo { width: 76px; height: 76px; }
-      .brand h1 { font-size: clamp(24px, 6vw, 34px); }
-      nav a { min-height: 58px; padding: 13px 15px; font-size: 14px; }
-      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .service-card img { height: 145px; }
-    }
-
-    @media (max-width: 600px) {
-      .sender-receiver-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 10px;
-        padding: 14px 10px 4px;
-      }
-      .sender-receiver-block h5 { font-size: 12px; }
-      .sender-receiver-block .tracking-detail span { font-size: 12px; overflow-wrap: anywhere; }
-      .shipment-grid { padding: 10px; gap: 7px; }
-      .tracking-result-card { padding: 10px; }
-      .tracking-info-panel h4, .history-section h4 { font-size: 16px; }
-      .tracking-detail strong, .tracking-detail span { font-size: 12px; }
-      .status-progress { padding: 18px 8px 12px; }
-      .status-step { font-size: 10px; min-width: 100px; }
-      .journey-note-grid {
-        grid-template-columns: minmax(0, 1.35fr) minmax(115px, .8fr);
-        gap: 7px;
-      }
-      .history-section h4, .admin-note-panel h4 { padding: 9px 7px; font-size: 13px; }
-      .history-intro { margin: 8px; font-size: 10px; }
-      .journey-timeline { margin: 10px 7px 12px 9px; padding-left: 19px; }
-      .journey-timeline::before { left: 6px; width: 2px; }
-      .journey-event { padding-bottom: 13px; }
-      .journey-event::before { left: -17px; width: 9px; height: 9px; }
-      .journey-event-date { font-size: 9px; }
-      .journey-event-status { font-size: 10px; }
-      .journey-event-activity { font-size: 11px; }
-      .journey-event-location { font-size: 10px; }
-      .admin-note-panel .admin-note-content { padding: 8px; }
-      .admin-note-label { font-size: 9px; }
-      .admin-note-panel p { font-size: 11px; line-height: 1.45; }
-    }
-
     .small-note { color: #667085; font-size: 12px; }
     .contact-section { padding: 45px 0; }
-
     .contact-card {
       max-width: 700px;
       margin: auto;
@@ -754,7 +568,6 @@
       border-radius: 12px;
       box-shadow: 0 12px 35px #0000000a;
     }
-
     .contact-email {
       display: none;
       margin: 18px auto 0;
@@ -766,10 +579,8 @@
       font-weight: 800;
       overflow-wrap: anywhere;
     }
-
     .contact-email a { color: var(--green); text-decoration: none; }
     .contact-email.visible { display: block; }
-
     footer {
       background: #171717;
       color: #fff;
@@ -777,9 +588,45 @@
       text-align: center;
       border-top: 5px solid var(--yellow);
     }
-
     footer p { margin: 5px 0; color: #d4d9e1; }
 
+    @media (max-width: 760px) {
+      .header-inner { gap: 12px; }
+      .logo { width: 76px; height: 76px; }
+      .brand h1 { font-size: clamp(24px, 6vw, 34px); }
+      nav a { min-height: 58px; padding: 13px 15px; font-size: 14px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-card img { height: 145px; }
+    }
+    @media (max-width: 600px) {
+      .sender-receiver-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 14px 10px 4px; }
+      .sender-receiver-block h5 { font-size: 12px; }
+      .sender-receiver-block .tracking-detail span { font-size: 12px; overflow-wrap: anywhere; }
+      .shipment-grid { padding: 10px; gap: 7px; }
+      .tracking-result-card { padding: 0; }
+      .tracking-info-panel h4 { font-size: 16px; }
+      .tracking-detail strong, .tracking-detail span { font-size: 12px; }
+      .journey-timeline {
+        --timeline-axis: 23px;
+        margin: 0 18px 12px 48px;
+        padding: 8px 0 26px 90px;
+      }
+      .journey-timeline::before { top: 35px; bottom: 32px; width: 3px; }
+      .journey-timeline::after {
+        left: calc(var(--timeline-axis) - 6px);
+        bottom: 26px;
+      }
+      .journey-event { padding: 16px 0 22px; }
+      .journey-event::before, .journey-event::after { left: -76px; top: 16px; }
+      .journey-event-date { font-size: 13px; }
+      .journey-event-date strong { font-size: 18px; }
+      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 13px; }
+      .history-section h4 { padding: 14px 0 18px; font-size: 23px; }
+      .admin-note-panel h4 { padding: 9px 7px; font-size: 13px; }
+      .admin-note-panel .admin-note-content { padding: 8px; }
+      .admin-note-label { font-size: 9px; }
+      .admin-note-panel p { font-size: 11px; line-height: 1.45; }
+    }
     @media (max-width: 480px) {
       header { padding: 13px 12px; }
       .logo { width: 66px; height: 66px; }
@@ -794,377 +641,15 @@
       .service-card img { height: 115px; }
       .service-card h3 { font-size: 18px; padding: 9px 5px 5px; }
       .service-card p { font-size: 13px; margin: 5px; }
-      .tracking-box { padding: 17px; }
-      .tracking-result-card { padding: 13px; }
+      .tracking-box { padding: 17px 0; }
       #tracking-form { grid-template-columns: minmax(0,1fr) 105px; gap: 7px; }
       #tracking-form input { min-height: 50px; font-size: 14px; }
       .tracking-box button[type="submit"] { min-height: 50px; font-size: 14px; }
     }
-
-    /* Keep the existing customer tracking layout and shipment details. */
-    header { background: #ffd400 !important; }
-    .tracking-section { background: #fff !important; }
-    .tracking-section .section-heading { color: #171717 !important; }
-    .tracking-section .section-subtitle { color: #555 !important; }
-
-    .tracking-box {
-      max-width: 1000px;
-      background: #fff !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 18px 0 !important;
-    }
-
-    #tracking-result.message { background: #fff !important; padding: 0 !important; }
-    .tracking-result-card {
-      background: #fff !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-
-    .history-section {
-      width: 100%;
-      background: #fff !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      overflow: visible;
-    }
-
-    .history-section h4 {
-      display: flex !important;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff !important;
-      color: #171717 !important;
-      border: 0 !important;
-      border-bottom: 0 !important;
-      padding: 18px 0 22px !important;
-      font-size: clamp(23px, 4vw, 32px) !important;
-      font-weight: 900 !important;
-    }
-
-    .history-section h4::after {
-      content: "⌃";
-      color: #a30d24 !important;
-      font-size: 29px;
-      line-height: 1;
-      font-weight: 400;
-    }
-
-    .history-intro { display: none; }
-
-    .journey-timeline {
-      position: relative;
-      margin: 0 48px 16px !important;
-      padding: 12px 0 42px 98px !important;
-      overflow: visible !important;
-      background: #fff !important;
-    }
-
-    .journey-timeline::before {
-      content: "";
-      position: absolute;
-      left: 45px !important;
-      top: 18px !important;
-      bottom: 50px !important;
-      width: 2px !important;
-      background: #a5a5a5 !important;
-      border-radius: 0 !important;
-    }
-
-    .journey-timeline::after {
-      left: 46px !important;
-      bottom: 35px !important;
-      border-left: 7px solid transparent !important;
-      border-right: 7px solid transparent !important;
-      border-top: 10px solid #a5a5a5 !important;
-    }
-
-    .journey-plane {
-      position: absolute;
-      left: 46px !important;
-      bottom: 2px !important;
-      transform: translateX(-50%) rotate(90deg) !important;
-      font-size: 20px !important;
-    }
-
-    .journey-event {
-      position: relative !important;
-      padding: 18px 0 26px !important;
-      border-bottom: 1px solid #c8c8c8 !important;
-      min-width: 0;
-    }
-    .journey-event:last-child { border-bottom: 0 !important; }
-
-    .journey-event-top { display: block !important; margin: 0 0 12px !important; }
-    .journey-event-date {
-      display: block !important;
-      color: #222 !important;
-      font-size: 16px !important;
-      font-weight: 400 !important;
-      line-height: 1.45 !important;
-    }
-
-    .journey-event-date strong {
-      display: block !important;
-      color: #171717 !important;
-      font-size: 22px !important;
-      font-weight: 900 !important;
-    }
-
-    .journey-event-time {
-      display: block !important;
-      color: #222 !important;
-      font-size: 16px !important;
-      margin: 0 0 3px !important;
-    }
-
-    .journey-event-status {
-      display: block !important;
-      color: #171717 !important;
-      font-size: 16px !important;
-      font-weight: 900 !important;
-      line-height: 1.45 !important;
-      text-transform: uppercase !important;
-      margin: 0 0 2px !important;
-    }
-
-    .journey-event-activity { display: none !important; }
-    .journey-event-location {
-      color: #333 !important;
-      font-size: 16px !important;
-      line-height: 1.45 !important;
-      margin: 0 !important;
-    }
-
-    .journey-note-grid { display: block !important; margin-top: 0 !important; }
-    .admin-note-panel {
-      margin-top: 18px;
-      background: #fff !important;
-      border: 1px solid #ddd !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-    }
-    .admin-note-panel h4 {
-      background: #fff !important;
-      color: #171717 !important;
-      border-bottom: 1px solid #ddd !important;
-    }
-
-    @media (max-width: 600px) {
-      .journey-timeline {
-        margin: 0 18px 12px 48px !important;
-        padding: 8px 0 38px 90px !important;
-      }
-      .journey-timeline::before {
-        left: 22px !important;
-        top: 18px !important;
-        bottom: 46px !important;
-      }
-      .journey-timeline::after { left: 23px !important; bottom: 31px !important; }
-      .journey-plane { left: 23px !important; bottom: 1px !important; font-size: 19px !important; }
-      .journey-event { padding: 16px 0 22px !important; }
-      .journey-event-date { font-size: 14px !important; }
-      .journey-event-date strong { font-size: 19px !important; }
-      .journey-event-time, .journey-event-status, .journey-event-location { font-size: 14px !important; }
-      .history-section h4 { padding: 14px 0 18px !important; font-size: 23px !important; }
-    }
-
-    /* GREEN LIVESCORES-STYLE SHIPMENT JOURNEY */
-    .journey-timeline {
-      position: relative !important;
-      margin: 0 48px 16px !important;
-      padding: 12px 0 20px 98px !important;
-      overflow: visible !important;
-      background: #fff !important;
-    }
-
-    /* Continuous green vertical line */
-    .journey-timeline::before {
-      content: "" !important;
-      position: absolute !important;
-      left: 45px !important;
-      top: 20px !important;
-      bottom: 20px !important;
-      width: 3px !important;
-      background: #16834a !important;
-      border: 0 !important;
-      border-radius: 4px !important;
-    }
-
-    /* Remove the old arrow and airplane ending */
-    .journey-timeline::after,
-    .journey-plane {
-      display: none !important;
-      content: none !important;
-    }
-
-    .journey-event {
-      position: relative !important;
-      padding: 18px 0 26px !important;
-      border-bottom: 1px solid #e2e5e8 !important;
-      min-width: 0;
-    }
-
-    .journey-event:last-child { border-bottom: 0 !important; }
-
-    /* Green outlined circular checkpoint with tick */
-    .journey-event::before {
-      content: "" !important;
-      position: absolute !important;
-      left: -62px !important;
-      top: 18px !important;
-      width: 18px !important;
-      height: 18px !important;
-      box-sizing: border-box !important;
-      background: #fff !important;
-      border: 3px solid #16834a !important;
-      border-radius: 50% !important;
-      clip-path: none !important;
-      transform: none !important;
-      box-shadow: none !important;
-      z-index: 2 !important;
-    }
-
-    .journey-event::after {
-      content: "✓" !important;
-      position: absolute !important;
-      left: -62px !important;
-      top: 18px !important;
-      width: 18px !important;
-      height: 18px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: transparent !important;
-      color: #16834a !important;
-      font-size: 12px !important;
-      font-weight: 900 !important;
-      line-height: 1 !important;
-      border-radius: 0 !important;
-      clip-path: none !important;
-      transform: none !important;
-      z-index: 3 !important;
-    }
-
-    /* Latest/current update: solid green circle and white tick */
-    .journey-event.is-latest::before {
-      left: -62px !important;
-      top: 18px !important;
-      width: 18px !important;
-      height: 18px !important;
-      background: #16834a !important;
-      border: 3px solid #16834a !important;
-      border-radius: 50% !important;
-      clip-path: none !important;
-      transform: none !important;
-    }
-
-    .journey-event.is-latest::after {
-      left: -62px !important;
-      top: 18px !important;
-      width: 18px !important;
-      height: 18px !important;
-      color: #fff !important;
-      background: transparent !important;
-      border-radius: 0 !important;
-      clip-path: none !important;
-      transform: none !important;
-    }
-
-    @media (max-width: 600px) {
-      .journey-timeline {
-        margin: 0 18px 12px 48px !important;
-        padding: 8px 0 18px 90px !important;
-      }
-
-      .journey-timeline::before {
-        left: 22px !important;
-        top: 18px !important;
-        bottom: 18px !important;
-        width: 3px !important;
-      }
-
-      .journey-event {
-        padding: 16px 0 22px !important;
-      }
-
-      .journey-event::before,
-      .journey-event::after {
-        left: -77px !important;
-        top: 16px !important;
-      }
-
-      .journey-event.is-latest::before,
-      .journey-event.is-latest::after {
-        left: -77px !important;
-        top: 16px !important;
-      }
-    }
-
-
-    /* FINAL ALIGNMENT: clean green journey line with a dot at its end */
-    .journey-timeline {
-      padding-bottom: 28px !important;
-    }
-    .journey-timeline::before {
-      left: 45px !important;
-      bottom: 18px !important;
-    }
-    .journey-timeline::after {
-      content: "" !important;
-      display: block !important;
-      position: absolute !important;
-      left: 40px !important;
-      bottom: 13px !important;
-      width: 12px !important;
-      height: 12px !important;
-      background: #16834a !important;
-      border: 0 !important;
-      border-radius: 50% !important;
-      transform: none !important;
-    }
-    .journey-event {
-      border-bottom: 0 !important;
-      padding-bottom: 24px !important;
-    }
-    .journey-event::before,
-    .journey-event::after {
-      left: -62px !important;
-    }
-    .journey-event.is-latest::before,
-    .journey-event.is-latest::after {
-      left: -62px !important;
-    }
-    @media (max-width: 600px) {
-      .journey-timeline {
-        padding-bottom: 26px !important;
-      }
-      .journey-timeline::before {
-        left: 22px !important;
-        bottom: 16px !important;
-      }
-      .journey-timeline::after {
-        left: 17px !important;
-        bottom: 11px !important;
-      }
-      .journey-event::before,
-      .journey-event::after,
-      .journey-event.is-latest::before,
-      .journey-event.is-latest::after {
-        left: -77px !important;
-      }
-    }
   </style>
 </head>
-
 <body>
   <div class="top-strip"></div>
-
   <header>
     <div class="header-inner">
       <img class="logo" src="logo.png.png" alt="TrustNova Express company logo">
@@ -1175,7 +660,6 @@
       </div>
     </div>
   </header>
-
   <nav aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#about">About Us</a>
@@ -1184,48 +668,23 @@
     <a href="#contact">Contact Us</a>
     <div id="google_translate_element" aria-label="Choose website language"></div>
   </nav>
-
   <main>
     <section class="hero-banner" id="home" aria-label="TrustNova Express logistics">
       <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85" alt="Freight truck travelling on a road" fetchpriority="high">
     </section>
-
     <section class="intro" id="about">
       <div class="container">
         <h2>About TrustNova Express</h2>
-        <p>
-          TrustNova Express is a parcel and logistics service brand focused on
-          making shipment information accessible and convenient for customers.
-          Through our website, customers can track their shipments, view available
-          delivery information and access updates recorded in our tracking system.
-        </p>
-
+        <p>TrustNova Express is a parcel and logistics service brand focused on making shipment information accessible and convenient for customers. Through our website, customers can track their shipments, view available delivery information and access updates recorded in our tracking system.</p>
         <h3>Our Mission</h3>
-        <p>
-          Our mission is to provide a convenient, transparent and
-          customer-focused experience for people seeking parcel and
-          logistics information. We aim to make it easier for customers
-          to follow their shipment progress and access important updates.
-        </p>
-
+        <p>Our mission is to provide a convenient, transparent and customer-focused experience for people seeking parcel and logistics information. We aim to make it easier for customers to follow their shipment progress and access important updates.</p>
         <h3>Our Services</h3>
-        <p>
-          Our website provides shipment tracking information and introduces
-          sea, air and road transport options. Available shipment details
-          depend on the information recorded in our tracking system.
-        </p>
-
+        <p>Our website provides shipment tracking information and introduces sea, air and road transport options. Available shipment details depend on the information recorded in our tracking system.</p>
         <h3>Our Commitment</h3>
-        <p>
-          We value clear communication and accessible shipment information.
-          Customers can use their tracking number to check recorded parcel
-          details and the latest available updates.
-        </p>
-
+        <p>We value clear communication and accessible shipment information. Customers can use their tracking number to check recorded parcel details and the latest available updates.</p>
         <p><strong>TrustNova Express — Delivering Trust, Worldwide.</strong></p>
       </div>
     </section>
-
     <section class="services-section" id="services">
       <div class="container">
         <div class="service-grid">
@@ -1234,13 +693,11 @@
             <h3><span>Sea</span> Shipping »</h3>
             <p>Explore sea-freight shipping for containerised cargo and goods moving across international ports.</p>
           </article>
-
           <article class="service-card">
             <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85" alt="Passenger and cargo aircraft in flight" loading="lazy">
             <h3><span>Air</span> Transport »</h3>
             <p>Learn about air-freight options for shipments that require air transport between destinations.</p>
           </article>
-
           <article class="service-card">
             <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85" alt="Heavy goods truck on a highway" loading="lazy">
             <h3><span>Road</span> Transport »</h3>
@@ -1249,47 +706,28 @@
         </div>
       </div>
     </section>
-
-    <!-- SHIPMENT TRACKING -->
     <section class="tracking-section" id="track">
       <div class="container">
         <h2 class="section-heading">SHIPMENT TRACKING</h2>
-        <p class="section-subtitle">
-          Enter your unique tracking number to check the latest shipment
-          information recorded by TrustNova Express.
-        </p>
-
+        <p class="section-subtitle">Enter your unique tracking number to check the latest shipment information recorded by TrustNova Express.</p>
         <div class="tracking-box">
           <p>Use the tracking number provided by TrustNova Express.</p>
-
           <form id="tracking-form">
             <label for="tracking-number">Tracking Number</label>
             <input id="tracking-number" type="text" placeholder="Tracking Number" autocomplete="off" autocapitalize="characters" required>
             <button class="button button-red" type="submit">Track</button>
           </form>
-
           <div id="tracking-result" class="message" aria-live="polite"></div>
-
-          <p class="small-note">
-            For your privacy, keep your tracking number secure.
-            Shipment details shown here are based on information
-            recorded in our tracking system.
-          </p>
+          <p class="small-note">For your privacy, keep your tracking number secure. Shipment details shown here are based on information recorded in our tracking system.</p>
         </div>
       </div>
     </section>
-
-    <!-- CONTACT US -->
     <section class="contact-section" id="contact">
       <div class="container">
         <div class="contact-card">
           <h2 class="section-heading">CONTACT US</h2>
           <p>Need help with your shipment? Our team is ready to hear from you.</p>
-
-          <button id="contact-toggle" class="button button-red" type="button" aria-expanded="false">
-            CONTACT US
-          </button>
-
+          <button id="contact-toggle" class="button button-red" type="button" aria-expanded="false">CONTACT US</button>
           <div id="contact-email" class="contact-email" aria-hidden="true">
             Email our team<br>
             <a href="mailto:trustnovaexpress@gmail.com">trustnovaexpress@gmail.com</a>
@@ -1298,24 +736,16 @@
       </div>
     </section>
   </main>
-
   <footer>
     <strong>TRUSTNOVA EXPRESS</strong>
     <p>Delivering Trust, Worldwide.</p>
     <p>&copy; <span id="year"></span> TrustNova Express.</p>
   </footer>
-
   <script>
-    // Browser code must use only the Supabase publishable/anon key,
-    // never a service-role key.
+    // Browser code must use only the Supabase publishable/anon key, never a service-role key.
     const SUPABASE_URL = "https://trydftaqqypqcxsgixto.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2h0EyOMhtBx3eWEiuoAOyg_qjw2QzED";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     const $ = (id) => document.getElementById(id);
     $("year").textContent = new Date().getFullYear();
 
@@ -1323,7 +753,6 @@
       const panel = $("contact-email");
       const isOpen = panel.classList.toggle("visible");
       panel.setAttribute("aria-hidden", String(!isOpen));
-
       $("contact-toggle").setAttribute("aria-expanded", String(isOpen));
       $("contact-toggle").textContent = isOpen ? "HIDE EMAIL" : "CONTACT US";
     });
@@ -1336,11 +765,7 @@
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[character]);
     }
 
@@ -1353,39 +778,19 @@
     function displayDateTime(value) {
       if (!value) return "Date not provided";
       const date = new Date(value);
-
-      return Number.isNaN(date.getTime())
-        ? String(value)
-        : date.toLocaleString(undefined, {
-            dateStyle: "medium",
-            timeStyle: "short"
-          });
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString(undefined, {
+        dateStyle: "medium", timeStyle: "short"
+      });
     }
 
-    // The existing database "details" field stores the shipment STATUS.
-    // The "activity" field remains the description of what happened.
     function getJourneyStatus(item) {
-      const allowedStatuses = [
-        "Registered",
-        "Pending",
-        "In Transit",
-        "On Hold",
-        "Stop Order",
-        "Customs Hold",
-        "Out for Delivery",
-        "Delivered"
-      ];
-
+      const allowedStatuses = ["Registered", "Pending", "In Transit", "On Hold", "Stop Order", "Customs Hold", "Out for Delivery", "Delivered"];
       const enteredStatus = String(item.details || "").trim().toLowerCase();
-      const matchedStatus = allowedStatuses.find(
-        status => status.toLowerCase() === enteredStatus
-      );
-
-      if (matchedStatus) return matchedStatus;
-      return "Pending";
+      const matchedStatus = allowedStatuses.find(status => status.toLowerCase() === enteredStatus);
+      return matchedStatus || "Pending";
     }
 
-    // Shipment history remains newest first, as in the supplied file.
+    // Preserve the existing newest-first history order.
     async function loadShipmentHistory(trackingNumber) {
       const { data, error } = await supabaseClient
         .from("shipment_history")
@@ -1395,35 +800,19 @@
 
       if (error) {
         console.error("Shipment history error:", error);
-        return `
-          <section class="history-section">
-            <h4>All Shipment Updates</h4>
-            <p class="history-empty">Shipment journey updates are temporarily unavailable. Please try again later.</p>
-          </section>`;
+        return `<section class="history-section"><h4>All Shipment Updates</h4><p class="history-empty">Shipment journey updates are temporarily unavailable. Please try again later.</p></section>`;
       }
-
       if (!data || data.length === 0) {
-        return `
-          <section class="history-section">
-            <h4>All Shipment Updates</h4>
-            <p class="history-empty">No shipment journey updates have been added yet.</p>
-          </section>`;
+        return `<section class="history-section"><h4>All Shipment Updates</h4><p class="history-empty">No shipment journey updates have been added yet.</p></section>`;
       }
 
       const events = data.map((item, index) => {
         const dateValue = item.update_date ? new Date(item.update_date) : null;
         const validDate = dateValue && !Number.isNaN(dateValue.getTime());
-        const weekday = validDate
-          ? dateValue.toLocaleDateString(undefined, { weekday: "long" })
-          : "Date not provided";
-        const fullDate = validDate
-          ? dateValue.toLocaleDateString(undefined, { month: "long", day: "2-digit", year: "numeric" })
-          : escapeHTML(item.update_date || "Date not provided");
-        const localTime = validDate
-          ? dateValue.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }) + " Local time"
-          : "Time not provided";
+        const weekday = validDate ? dateValue.toLocaleDateString(undefined, { weekday: "long" }) : "Date not provided";
+        const fullDate = validDate ? dateValue.toLocaleDateString(undefined, { month: "long", day: "2-digit", year: "numeric" }) : escapeHTML(item.update_date || "Date not provided");
+        const localTime = validDate ? dateValue.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }) + " Local time" : "Time not provided";
         const latestClass = index === 0 ? " is-latest" : "";
-
         return `
           <article class="journey-event${latestClass}">
             <div class="journey-event-top">
@@ -1432,74 +821,15 @@
             <span class="journey-event-time">${escapeHTML(localTime)}</span>
             <div class="journey-event-status">${escapeHTML(item.activity || getJourneyStatus(item))}</div>
             <div class="journey-event-location">${escapeHTML(item.location || "Location not provided")}</div>
-          </article>
-        `;
+          </article>`;
       }).join("");
 
-      return `
-        <section class="history-section">
-          <h4>All Shipment Updates</h4>
-          <div class="journey-timeline">${events}<span class="journey-plane" aria-hidden="true">✈️</span></div>
-        </section>`;
-    }
-
-    // Eight-stage courier-style timeline. It visualises the current parcel status.
-    function renderStatusProgress(status) {
-      const value = String(status || "").toLowerCase();
-
-      const stages = [
-        "Shipment Registered",
-        "Parcel Picked Up",
-        "Arrived at Origin Facility",
-        "In Transit",
-        "Arrived at Destination Facility",
-        "Customs Clearance",
-        "Out for Delivery",
-        "Delivered"
-      ];
-
-      let active = 0;
-
-      if (value.includes("delivered")) {
-        active = 7;
-      } else if (value.includes("out for delivery")) {
-        active = 6;
-      } else if (value.includes("customs")) {
-        active = 5;
-      } else if (value.includes("destination")) {
-        active = 4;
-      } else if (value.includes("transit")) {
-        active = 3;
-      } else if (value.includes("origin")) {
-        active = 2;
-      } else if (value.includes("pick")) {
-        active = 1;
-      } else {
-        active = 0;
-      }
-
-      return stages.map((stage, index) => {
-        let state = "pending";
-
-        if (index < active) {
-          state = "done";
-        } else if (index === active) {
-          state = "active";
-        }
-
-        return `
-          <div class="status-step ${state}">
-            ${escapeHTML(stage)}
-          </div>
-        `;
-      }).join("");
+      return `<section class="history-section"><h4>All Shipment Updates</h4><div class="journey-timeline">${events}</div></section>`;
     }
 
     $("tracking-form").addEventListener("submit", async (event) => {
       event.preventDefault();
-
       const trackingNumber = $("tracking-number").value.trim();
-
       if (!trackingNumber) {
         showMessage("tracking-result", "Please enter your tracking number.", "error");
         return;
@@ -1514,137 +844,65 @@
         const { data, error } = await supabaseClient.rpc("track_parcel", {
           p_tracking_number: trackingNumber
         });
-
         if (error) {
           console.error("Tracking error:", error);
-          showMessage(
-            "tracking-result",
-            "Tracking is temporarily unavailable. Please try again later.",
-            "error"
-          );
+          showMessage("tracking-result", "Tracking is temporarily unavailable. Please try again later.", "error");
           return;
         }
 
         const parcel = Array.isArray(data) ? data[0] : data;
-
         if (!parcel) {
-          showMessage(
-            "tracking-result",
-            "No parcel was found. Please check your tracking number.",
-            "error"
-          );
+          showMessage("tracking-result", "No parcel was found. Please check your tracking number.", "error");
           return;
         }
 
-        const historyHTML = await loadShipmentHistory(
-          parcel.tracking_number || trackingNumber
-        );
-
-        const parcelStatus = parcel.status || "Status not yet updated";
+        const historyHTML = await loadShipmentHistory(parcel.tracking_number || trackingNumber);
         const adminNote = parcel.admin_note || "";
         const result = $("tracking-result");
-
         result.className = "message success";
-
         result.innerHTML = `
           <div class="tracking-result-card">
-            <h3>
-              Tracking no.:
-              ${escapeHTML(parcel.tracking_number || trackingNumber)}
-            </h3>
-
+            <h3>Tracking no.: ${escapeHTML(parcel.tracking_number || trackingNumber)}</h3>
             <div class="tracking-info-panel">
               <h4>Shipment Dates</h4>
-
               <div class="shipment-grid">
-                <div class="tracking-detail">
-                  <strong>Ship date</strong>
-                  <span>${escapeHTML(displayDateTime(parcel.ship_date))}</span>
-                </div>
-
-                <div class="tracking-detail">
-                  <strong>Destination</strong>
-                  <span>${escapeHTML(parcel.destination || "Not provided")}</span>
-                </div>
-
-                <div class="tracking-detail">
-                  <strong>Delivery date</strong>
-                  <span>${escapeHTML(displayDate(parcel.estimated_delivery))}</span>
-                </div>
+                <div class="tracking-detail"><strong>Ship date</strong><span>${escapeHTML(displayDateTime(parcel.ship_date))}</span></div>
+                <div class="tracking-detail"><strong>Destination</strong><span>${escapeHTML(parcel.destination || "Not provided")}</span></div>
+                <div class="tracking-detail"><strong>Delivery date</strong><span>${escapeHTML(displayDate(parcel.estimated_delivery))}</span></div>
               </div>
             </div>
-
             <div class="tracking-info-panel">
               <h4>Shipment Profile</h4>
-
               <div class="sender-receiver-grid">
                 <div class="sender-receiver-block">
                   <h5>Shipper Details</h5>
-                  <div class="tracking-detail">
-                    <span>${escapeHTML(parcel.sender_name || "Not provided")}</span>
-                  </div>
-                  <div class="tracking-detail">
-                    <span>${escapeHTML(parcel.sender_address || "Not provided")}</span>
-                  </div>
+                  <div class="tracking-detail"><span>${escapeHTML(parcel.sender_name || "Not provided")}</span></div>
+                  <div class="tracking-detail"><span>${escapeHTML(parcel.sender_address || "Not provided")}</span></div>
                 </div>
-
                 <div class="sender-receiver-block">
                   <h5>Receiver Details</h5>
-                  <div class="tracking-detail">
-                    <span>${escapeHTML(parcel.receiver_name || "Not provided")}</span>
-                  </div>
-                  <div class="tracking-detail">
-                    <span>${escapeHTML(parcel.receiver_address || "Not provided")}</span>
-                  </div>
-                  <div class="tracking-detail">
-                    <span>Phone: ${escapeHTML(parcel.receiver_phone || "Not provided")}</span>
-                  </div>
+                  <div class="tracking-detail"><span>${escapeHTML(parcel.receiver_name || "Not provided")}</span></div>
+                  <div class="tracking-detail"><span>${escapeHTML(parcel.receiver_address || "Not provided")}</span></div>
+                  <div class="tracking-detail"><span>Phone: ${escapeHTML(parcel.receiver_phone || "Not provided")}</span></div>
                 </div>
               </div>
             </div>
-
             <div class="tracking-info-panel">
               <h4>Shipment Content / Description</h4>
-
               <div class="shipment-grid">
-                <div class="tracking-detail">
-                  <strong>Item No.</strong>
-                  <span>1</span>
-                </div>
-
-                <div class="tracking-detail">
-                  <strong>Quantity</strong>
-                  <span>${escapeHTML(parcel.content_quantity ?? 1)}</span>
-                </div>
-
-                <div class="tracking-detail" style="grid-column:1/-1">
-                  <strong>Content</strong>
-                  <span>${escapeHTML(parcel.parcel_description || "Not provided")}</span>
-                </div>
+                <div class="tracking-detail"><strong>Item No.</strong><span>1</span></div>
+                <div class="tracking-detail"><strong>Quantity</strong><span>${escapeHTML(parcel.content_quantity ?? 1)}</span></div>
+                <div class="tracking-detail" style="grid-column:1/-1"><strong>Content</strong><span>${escapeHTML(parcel.parcel_description || "Not provided")}</span></div>
               </div>
             </div>
-
             <div class="tracking-info-panel">
               <h4>Shipment Facts</h4>
-
               <div class="shipment-grid">
-                <div class="tracking-detail">
-                  <strong>Service Type</strong>
-                  <span>${escapeHTML(parcel.service_type || "Not provided")}</span>
-                </div>
-
-                <div class="tracking-detail">
-                  <strong>Weight</strong>
-                  <span>${escapeHTML(parcel.weight || "Undisclosed")}</span>
-                </div>
-
-                <div class="tracking-detail">
-                  <strong>Reference Number</strong>
-                  <span>${escapeHTML(parcel.reference_number || "Not provided")}</span>
-                </div>
+                <div class="tracking-detail"><strong>Service Type</strong><span>${escapeHTML(parcel.service_type || "Not provided")}</span></div>
+                <div class="tracking-detail"><strong>Weight</strong><span>${escapeHTML(parcel.weight || "Undisclosed")}</span></div>
+                <div class="tracking-detail"><strong>Reference Number</strong><span>${escapeHTML(parcel.reference_number || "Not provided")}</span></div>
               </div>
             </div>
-
             <div class="tracking-info-panel status-update-panel">
               <h4>Parcel Status</h4>
               <div class="current-status-banner">
@@ -1652,26 +910,18 @@
                 <strong>${escapeHTML(parcel.status || "Status not yet updated")}</strong>
               </div>
             </div>
-
             <div class="journey-note-grid">
               ${historyHTML}
               <section class="admin-note-panel">
                 <h4>Admin Note</h4>
                 <div class="admin-note-content">
                   <span class="admin-note-label">LATEST UPDATE FROM TRUSTNOVA EXPRESS</span>
-                  <p>${adminNote
-                    ? escapeHTML(adminNote)
-                    : "No additional update has been provided yet."}</p>
+                  <p>${adminNote ? escapeHTML(adminNote) : "No additional update has been provided yet."}</p>
                 </div>
               </section>
             </div>
-
-            <p class="small-note">
-              These details reflect the latest shipment information
-              recorded by TrustNova Express. Delivery dates may change.
-            </p>
-          </div>
-        `;
+            <p class="small-note">These details reflect the latest shipment information recorded by TrustNova Express. Delivery dates may change.</p>
+          </div>`;
       } catch (error) {
         console.error("Unexpected tracking error:", error);
         showMessage("tracking-result", "Something went wrong. Please try again.", "error");
@@ -1689,7 +939,6 @@
         layout: google.translate.TranslateElement.InlineLayout.SIMPLE
       }, "google_translate_element");
     }
-
     const translateScript = document.createElement("script");
     translateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
     translateScript.async = true;
