@@ -375,48 +375,53 @@
     .history-section {
       width: 100%;
       min-width: 0;
-      background: #fff;
-      border: 0;
-      border-radius: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.60), rgba(255,255,255,.60)),
+        url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid #d8e2e8;
+      border-radius: 12px;
       box-shadow: none;
-      overflow: visible;
+      overflow: hidden;
     }
     .history-section h4 {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin: 0;
-      padding: 18px 0 22px;
-      background: #fff;
-      color: #171717;
+      padding: 18px 20px 22px;
+      background: var(--green);
+      color: #fff;
       font-size: clamp(23px, 4vw, 32px);
       font-weight: 900;
     }
     .history-section h4::after {
       content: "⌃";
-      color: #a30d24;
+      color: #fff;
       font-size: 29px;
       line-height: 1;
       font-weight: 400;
     }
     .history-intro { display: none; }
     .history-empty {
-      margin: 12px 0;
+      margin: 12px;
       padding: 11px;
-      background: #f4f6f8;
+      background: rgba(255,255,255,.88);
       color: #555;
       border-radius: 6px;
       font-size: 13px;
     }
 
-    /* Shipment history: one shared alignment axis for the line and every checkpoint. */
+    /* Shipment journey: background fills the full history panel behind all updates. */
     .journey-timeline {
       --timeline-axis: 46px;
       position: relative;
       margin: 0 48px 16px;
       padding: 12px 0 28px 98px;
       overflow: visible;
-      background: #fff;
+      background: transparent;
     }
     .journey-timeline::before {
       content: "";
@@ -428,7 +433,7 @@
       background: var(--green);
       border-radius: 3px;
     }
-    /* The final dot sits on the same centre axis; the line stops at its centre. */
+    /* Final green dot; the vertical line ends at its centre. */
     .journey-timeline::after {
       content: "";
       position: absolute;
@@ -443,7 +448,7 @@
       position: relative;
       min-width: 0;
       padding: 18px 0 24px;
-      border-bottom: 1px solid #e2e5e8;
+      border-bottom: 1px solid rgba(226,229,232,.8);
     }
     .journey-event:last-child { border-bottom: 0; }
     .journey-event::before {
@@ -498,14 +503,14 @@
     }
     .journey-event-time {
       display: block;
-      color: #333;
+      color: #222;
       font-size: 14px;
       margin: 0 0 5px;
       line-height: 1.4;
     }
     .journey-event-status {
       display: block;
-      color: #171717;
+      color: #111;
       font-size: 15px;
       font-weight: 800;
       line-height: 1.45;
@@ -515,7 +520,7 @@
     }
     .journey-event-activity { display: none; }
     .journey-event-location {
-      color: #333;
+      color: #222;
       font-size: 14px;
       line-height: 1.45;
       margin: 0;
@@ -621,7 +626,7 @@
       .journey-event-date { font-size: 13px; }
       .journey-event-date strong { font-size: 18px; }
       .journey-event-time, .journey-event-status, .journey-event-location { font-size: 13px; }
-      .history-section h4 { padding: 14px 0 18px; font-size: 23px; }
+      .history-section h4 { padding: 14px 12px 18px; font-size: 23px; }
       .admin-note-panel h4 { padding: 9px 7px; font-size: 13px; }
       .admin-note-panel .admin-note-content { padding: 8px; }
       .admin-note-label { font-size: 9px; }
